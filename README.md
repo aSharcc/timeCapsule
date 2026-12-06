@@ -1,5 +1,17 @@
 # Time Capsule !!
 
-This project's idea is to create a webapp where a user can create a time capsule which will in the future be returned to them via email(?) or adding reminders in their google calendar(?)
+Send a **digital time capsule** to your future self !! Add **text**, **attachments** and **invite other people** to join the capsule, then seal it away for a set duration *(no peeking)*. At the end of the set duration, the caplsule will be **unlocked** and you will be sent an **email reminding you** of the capsule.
 
-This is my first time using PHP in general so I have no idea what I'm doing QwQ  
+#### [Try it here !!](https://error-code-lookup-server.hackclub.app/)
+
+## Technical Details
+
+### Backend
+
+This web application runs on PHP using Laravel.
+Uses Breeze(?) to authenticate users. This allows for an easy and clean login experience whilst being more secure than anything I could make.
+
+### Database
+
+The database for this webapp is PostgreSQL. I used this because I know how to use it and have been told that it's good. QwQ
+The database schema is setup using Laravel to allow for far easier testing and updating.
