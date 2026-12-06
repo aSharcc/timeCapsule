@@ -1,15 +1,17 @@
 <?php
 
+use App\Http\Controllers\CapsuleController;
 use App\Http\Controllers\ProfileController;
+use App\Models\Capsule;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return redirect()->route("login");
+    return redirect()->route("login"); 
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/dashboard', [CapsuleController::class, "index"])->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::post("/capsule/create", [CapsuleController::class, "store"])->middleware(["auth", "verified"]);
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

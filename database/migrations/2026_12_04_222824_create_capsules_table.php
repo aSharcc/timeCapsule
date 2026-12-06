@@ -13,13 +13,12 @@ return new class extends Migration
     {
         Schema::create('capsules', function (Blueprint $table) {
             $table->id();
-            $table->foreignId("owner_id");
+            $table->foreignId("owner_id")->constrained("users")->cascadeOnDelete();
             $table->string("title");
             $table->text("body");
-            $table->timestamp("open_date");
-            $table->string("status");
-            $table->timestamp("created_date");
-            $table->timestamp("sealed_date");  
+            $table->date("open_date");
+            $table->string("status")->default("sealed");
+            $table->timestamps();
         });
     }
 
