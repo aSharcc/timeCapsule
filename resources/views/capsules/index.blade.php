@@ -1,7 +1,19 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl leading-tight"> {{ __('Create Capsule') }}</h2>
+        <h2 class="font-semibold text-xl leading-tight"> {{ __('Your Capsules') }}</h2>
     </x-slot>
+    <div class="px-6 py-6">
+        <h3 class="font-semibold text-xl leading-tight">{{ __('Your Time Capsules') }}</h3>
+        @forelse ($capsules as $capsule)
+            <div class="py-2 container">
+                <h4>{{ $capsule->title }}</h4>
+                <p>{{ __('Unlock Date:') }} {{ $capsule->open_date }}</p>
+                <p>Status: {{ $capsule->status }}</p>
+            </div>
+        @empty
+            <p>No Capsules Created Yet</p>
+        @endforelse
+    </div>
     <div class="py-12 flex items-center justify-center">
         <form method="POST" action="{{ url('/capsule/create') }}">
             @csrf
@@ -9,11 +21,11 @@
                 <x-input-label for="title" :value="__('Title')" />
                 <x-text-input id="title" name="title" type="text" :value="old('title')" required autofocus />
                 <x-input-error :messages="$errors->get('title')" class="mt-2" />
-            </div>
+            </div>  
             <div class="mb-4">
                 <x-input-label for="body" :value="__('Text Contents')" />
                 <x-textarea id="body" name="body" rows="4" required>{{ old("body", $model->body ?? "") }}</x-textarea>
-                <x-input-error :messages="$errors->get('body')" class="mt-2" />
+                <x-input-error :messages="$errors->get('body')" cl  ass="mt-2" />
             </div>
             <div class="mb-4">
                 <x-input-label for="open_date" :value="__('Open Date')" />

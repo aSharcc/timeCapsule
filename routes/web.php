@@ -9,7 +9,8 @@ Route::get('/', function () {
     return redirect()->route("login"); 
 });
 
-Route::get('/dashboard', [CapsuleController::class, "index"])->middleware(['auth', 'verified'])->name('dashboard');
+Route::get("/dashboard", [CapsuleController::class, "index"])->middleware(["auth", "verified"])->name("dashboard");
+
 
 Route::post("/capsule/create", [CapsuleController::class, "store"])->middleware(["auth", "verified"]);
 
