@@ -10,6 +10,15 @@
                 <p>{{ __('Unlock Date:') }} {{ $capsule->open_date }}</p>
                 <p>Status: {{ $capsule->status }}</p>
             </div>
+            @if ($capsule->open_date <= now()->toDateString())
+                @if ($capsule->status === "sealed")
+                    <form method="POST"  action="{{ url('/capsule/' . $capsule->id . "/unlock") }}">
+                        @csrf
+                        @method("PATCH")
+                        <x-secondary-button type="">{{ __("Unlock Now !!") }}</x-secondary-button>
+                    </form>
+                @endif
+            @endif
         @empty
             <p>No Capsules Created Yet</p>
         @endforelse
@@ -23,12 +32,12 @@
                 <x-input-error :messages="$errors->get('title')" class="mt-2" />
             </div>  
             <div class="mb-4">
-                <x-input-label for="body" :value="__('Text Contents')" />
-                <x-textarea id="body" name="body" rows="4" required>{{ old("body", $model->body ?? "") }}</x-textarea>
-                <x-input-error :messages="$errors->get('body')" cl  ass="mt-2" />
+                <x-input-label for="body" :value="__('Message To Your Future Self')" />
+                <x-textarea id="body" name="body" rows="4" required>{{ old("body") }}</x-textarea>
+                <x-input-error :messages="$errors->get('body')" class="mt-2" />
             </div>
             <div class="mb-4">
-                <x-input-label for="open    _date" :value="__('Open Date')" />
+                <x-input-label for="open_date" :value="__('Open Date')" />
                 <x-text-input id="open_date" name="open_date" type="date" :value="old('open_date')" required />
                 <x-input-error :messages="$errors->get('open_date')" class="mt-2" />
             </div>
