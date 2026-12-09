@@ -1,6 +1,10 @@
 # Time Capsule !!
 
+![Image of it Running](timeCapsule.webp)
+
 Send a **digital time capsule** to your future self !! Add **text**, **attachments** and **invite other people** to join the capsule, then seal it away for a set duration *(no peeking)*. At the end of the set duration, the caplsule will be **unlocked** and you will be sent an **email reminding you** of the capsule.
+
+I made this to learn PHP, I've made webapp projects in Python (Flask) and JavaScript (nodeJs) before, and this is another language that im making a webapp in.
 
 #### [Try it here !!](https://error-code-lookup-server.hackclub.app/)
 

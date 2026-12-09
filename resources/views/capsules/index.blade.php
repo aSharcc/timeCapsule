@@ -28,7 +28,7 @@
                 <x-input-error :messages="$errors->get('body')" cl  ass="mt-2" />
             </div>
             <div class="mb-4">
-                <x-input-label for="open_date" :value="__('Open Date')" />
+                <x-input-label for="open    _date" :value="__('Open Date')" />
                 <x-text-input id="open_date" name="open_date" type="date" :value="old('open_date')" required />
                 <x-input-error :messages="$errors->get('open_date')" class="mt-2" />
             </div>
