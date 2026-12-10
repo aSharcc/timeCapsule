@@ -13,6 +13,7 @@ I made this to learn PHP, I've made webapp projects in Python (Flask) and JavaSc
 - **Emails reminding you** of the capsule being unlocked
 
 #### [Try it here !!](https://capsule.error-code-lookup-server.hackclub.app/)
+(Test account: Username - "example@email.com" Password - "Password")
 
 ## Technical Details
 
