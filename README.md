@@ -2,11 +2,17 @@
 
 ![Image of it Running](timeCapsule.webp)
 
-Send a **digital time capsule** to your future self !! Add **text**, **attachments** and **invite other people** to join the capsule, then seal it away for a set duration *(no peeking)*. At the end of the set duration, the caplsule will be **unlocked** and you will be sent an **email reminding you** of the capsule.
+Send a **digital time capsule** to your future self !! Add **text** to the capsule, then seal it away for a set duration *(no peeking)*. At the end of the set duration, the caplsule will be **unlocked**.
 
 I made this to learn PHP, I've made webapp projects in Python (Flask) and JavaScript (nodeJs) before, and this is another language that im making a webapp in.
 
-#### [Try it here !!](https://error-code-lookup-server.hackclub.app/)
+## What's Coming?
+
+- **Attachments** for the capsules
+- **Invite other people** to join the capsule
+- **Emails reminding you** of the capsule being unlocked
+
+#### [Try it here !!](https://capsule.error-code-lookup-server.hackclub.app/)
 
 ## Technical Details
 
