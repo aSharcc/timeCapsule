@@ -12,7 +12,7 @@ class CapsuleController extends Controller
         $validated = $request->validate([
             "title"=> "required|string|max:255",
             "body"=> "required|string|max:5000",
-            "open_date"=> "required|date|after:today",
+            "open_date"=> "required|date",
         ]);
 
         Capsule::create([
