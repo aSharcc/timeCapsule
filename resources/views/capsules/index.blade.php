@@ -12,11 +12,12 @@
             </div>
             @if ($capsule->open_date <= now()->toDateString())
                 @if ($capsule->status === "sealed")
-                    <form method="POST"  action="{{ url('/capsule/' . $capsule->id . "/unlock") }}">
+                    <form method="POST" action="{{ route('capsules.unlock', $capsule) }}">
                         @csrf
-                        @method("PATCH")
-                        <x-secondary-button type="">{{ __("Unlock Now !!") }}</x-secondary-button>
+                        <x-secondary-button type="submit">{{ __("Unlock Now !!") }}</x-secondary-button>
                     </form>
+                @else
+                   <a href="{{ route("capsules.view", $capsule) }}">{{ __('View Now !!')}}</a>
                 @endif
             @endif
         @empty
@@ -24,7 +25,7 @@
         @endforelse
     </div>
     <div class="py-12 flex items-center justify-center">
-        <form method="POST" action="{{ url('/capsule/create') }}">
+        <form method="POST" action="{{ route('capsules.store') }}">
             @csrf
             <div class="mb-4">
                 <x-input-label for="title" :value="__('Title')" />
