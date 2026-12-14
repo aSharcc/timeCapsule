@@ -3,7 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use App\models\User;
+use App\Models\User;
 
 class Capsule extends Model
 {
@@ -13,6 +13,7 @@ class Capsule extends Model
         "open_date",
         "status",
         "owner_id",
+        "unlock_notified_at"
     ];
 
     public function owner() {

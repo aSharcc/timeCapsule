@@ -18,9 +18,14 @@ return new class extends Migration
             $table->text("body");
             $table->date("open_date");
             $table->string("status")->default("sealed");
+            $table->timestamp("unlock_notified_at")->nullable();
             $table->timestamps();
         });
     }
+
+    protected $casts = [
+        "unlock_notified_at" => "datetime",
+    ];
 
     /**
      * Reverse the migrations.
