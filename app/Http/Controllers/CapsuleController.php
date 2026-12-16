@@ -21,6 +21,7 @@ class CapsuleController extends Controller
             "body"=> $validated["body"],
             "open_date"=> $validated["open_date"],
             "status"=> "sealed",
+            "unlock_notified_at"=> null,
         ]);
 
         return redirect()->route("capsules.index")->with("success","Time capsule created successfully !!");

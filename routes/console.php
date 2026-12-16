@@ -11,3 +11,7 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::command('capsules:notify')->dailyAt('08:00');
+
+Artisan::command('notify', function () {
+    $this->command("capsules:notify");
+});
