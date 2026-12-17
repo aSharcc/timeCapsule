@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use App\Models\User;
-use Illuminate\Database\eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class CapsuleAttachments extends Model
 {
@@ -16,6 +16,6 @@ class CapsuleAttachments extends Model
     ];
 
     public function capsule(): BelongsTo {
-        return $this->belongsTo(Capsule::class);
+        return $this->belongsTo(Capsule::class, "capsule_id");
     }
 }

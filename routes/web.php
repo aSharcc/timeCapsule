@@ -13,6 +13,7 @@ Route::middleware('auth')->group(function () {
     Route::post("/capsule/create", [CapsuleController::class, "store"])->name("capsules.store");
     Route::post("/capsule/{capsule}/unlock", [CapsuleController::class, "unlock"])->name("capsules.unlock");
     Route::get("/capsule/{capsule}/view", [CapsuleController::class, "view"])->name("capsules.view");
+    Route::get("/capsules/{capsule}/attachments/{attachment}", [CapsuleController::class, "getAttachment"])->name("capsules.getAttachment");
 });
 
 Route::middleware('auth')->group(function () {

@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Capsule;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class CapsuleController extends Controller
 {
@@ -13,16 +15,29 @@ class CapsuleController extends Controller
             "title"=> "required|string|max:255",
             "body"=> "required|string|max:5000",
             "open_date"=> "required|date",
+            "attachments"=> "nullable|array|max:5", // allows files max 5 files per capsule
+            "attachments.*"=> "file|mimes:jpg,jpeg,pdf,txt,mp4,mp3|max:10240", // max 10MB (may change)
         ]);
 
-        Capsule::create([
-            "owner_id"=> Auth::id(),
-            "title"=> $validated["title"],
-            "body"=> $validated["body"],
-            "open_date"=> $validated["open_date"],
-            "status"=> "sealed",
-            "unlock_notified_at"=> null,
-        ]);
+        DB::transaction(function () use ($validated, $request)  {
+            $capsule = Capsule::create([
+                "owner_id"=> Auth::id(),
+                "title"=> $validated["title"],
+                "body"=> $validated["body"],
+                "open_date"=> $validated["open_date"],
+                "status"=> "sealed",
+                "unlock_notified_at"=> null,
+            ]);
+
+            foreach ($request->file("attachments", []) as $file) {
+                $path = $file->store("capsules/{$capsule->id}", "local");
+                $capsule->attachments()->create([
+                    "size"=> $file->getSize(), // returns size of the file in bytes
+                    "attachment_name"=> $file->getClientOriginalName(), // gets the original name of the file the user uploaded (pretty cool)
+                    "path"=> $path,
+                ]);
+            }
+        });
 
         return redirect()->route("capsules.index")->with("success","Time capsule created successfully !!");
     }
@@ -55,4 +70,9 @@ class CapsuleController extends Controller
 
         return view("capsules.show", compact("capsule"));
     }
+
+    public function getAttachement(Request $request, Capsule $capsule) { 
+        abort_unless((int) $capsule->owner_id === (int) Auth::id(), 403);
+    }
+
 }

@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use App\Models\User;
-use Illuminate\Database\eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Capsule extends Model
 {
@@ -15,6 +15,11 @@ class Capsule extends Model
         "status",
         "owner_id",
         "unlock_notified_at"
+    ];
+
+    protected $casts = [
+        "open_date"=> "date",
+        "unlock_notified_at"=> "datetime",
     ];
 
     public function owner() {
