@@ -32,7 +32,7 @@ class CapsuleController extends Controller
         return view("capsules.index", compact("capsules"));
     }
 
-    public function unlock(Request $request, Capsule $capsule) {
+    public function unlock(Request   $request, Capsule $capsule) {
         abort_unless((int) $capsule->owner_id === (int) Auth::id(), 403);
 
         if ($capsule->status === "sealed" && $capsule->open_date <= now()->toDateString()) {

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use App\Models\User;
+use Illuminate\Database\eloquent\Relations\HasMany;
 
 class Capsule extends Model
 {
@@ -18,5 +19,9 @@ class Capsule extends Model
 
     public function owner() {
         return $this->belongsTo(User::class, "owner_id");
+    }
+
+    public function attachments() {
+        return $this->hasMany(CapsuleAttachments::class);
     }
 }
