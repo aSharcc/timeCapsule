@@ -19,6 +19,8 @@ return new class extends Migration
             $table->date("open_date");
             $table->string("status")->default("sealed");
             $table->timestamp("unlock_notified_at")->nullable();
+            $table->uuid("invite_token")->default(Str::uuid());
+            $table->boolean("is_group")->default(false);
             $table->timestamps();
         });
     }

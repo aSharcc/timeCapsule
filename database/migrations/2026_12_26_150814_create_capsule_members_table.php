@@ -1,0 +1,35 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create("capsule_members", function (Blueprint $table) {
+            $table->foreignId("capsule_id")->constrained("capsules")->cascadeOnDelete();
+            $table->foreignId("user_id")->constrained("users")->cascadeOnDelete();
+            $table->string("role")->default("member");
+            $table->string("invite_status")->default("pending");
+            $table->timestamp("unlocked_at")->nullable();
+            $table->timestamp("unlock_notified_at")->nullable();
+        });
+    }
+
+    protected $casts = [
+        "unlocked_at" => "datetime",
+    ];
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('capsule_members');
+    }
+};
