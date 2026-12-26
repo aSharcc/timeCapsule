@@ -11,13 +11,14 @@ Route::get('/', function () {
 Route::middleware('auth')->group(function () {
     Route::get("/capsule", [CapsuleController::class, "index"])->name("capsules.index");
     Route::post("/capsule/create", [CapsuleController::class, "store"])->name("capsules.store");
+    Route::get("/capsule/invite/{token}", [CapsuleController::class, "viewInvite"])->name("capsules.viewInvite");
     Route::post("/capsule/{capsule}/unlock", [CapsuleController::class, "unlock"])->name("capsules.unlock");
     Route::get("/capsule/{capsule}/view", [CapsuleController::class, "view"])->name("capsules.view");
-    Route::get("/capsules/{capsule}/attachments/{attachment}", [CapsuleController::class, "getAttachment"])->name("capsules.getAttachment");
+    Route::get("/capsule/{capsule}/attachments/{attachment}", [CapsuleController::class, "getAttachment"])->name("capsules.getAttachment");
     Route::post("/capsule/{capsule}/invite", [CapsuleController::class, "makeInvite"])->name("capsules.makeInvite");
-    Route::get("/capsule/invite/{token}", [CapsuleController::class, "viewInvite"])->name("capsules.viewInvite");
     Route::post("/capsule/{capsule}/invite/decline", [CapsuleController::class, "declineInvite"])->name("capsules.declineInvite");
     Route::post("/capsule/{capsule}/invite/accept", [CapsuleController::class, "acceptInvite"])->name("capsules.acceptInvite");
+    Route::post("/capsule/{capsule}/entries", [CapsuleController::class, "createEntry"])->name("capsules.createEntry");
 });
 
 Route::middleware('auth')->group(function () {
