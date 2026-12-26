@@ -27,6 +27,6 @@ class Capsule extends Model
     }
 
     public function attachments() {
-        return $this->hasMany(CapsuleAttachments::class);
+        return $this->hasMany(CapsuleAttachment::class);
     }
 }

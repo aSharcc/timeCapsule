@@ -18,7 +18,6 @@ return new class extends Migration
             $table->string("attachment_name");
             $table->string("path");
             $table->timestamps();
-
             $table->index("capsule_id");
         });
     }

@@ -13,14 +13,14 @@
                             <p>{{ __('Unlock Date:') }} {{ $capsule->open_date }}</p>
                             <p>Status: {{ $capsule->status }}</p>
                         </div>
-                        @if ($capsule->open_date <= now()->toDateString())
+                        @if (! $capsule->open_date->isFuture())
                             @if ($capsule->status === "sealed")
                                 <form method="POST" action="{{ route('capsules.unlock', $capsule) }}">
                                     @csrf
                                     <x-secondary-button type="submit">{{ __("Unlock Now !!") }}</x-secondary-button>
                                 </form>
                             @else
-                            <a href="{{ route("capsules.view", $capsule) }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-25 transition ease-in-out duration-150'">{{ __('View Now !!')}}</a> 
+                            <a href="{{ route("capsules.view", $capsule) }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-25 transition ease-in-out duration-150">{{ __('View Now !!')}}</a> 
                             @endif <!-- class taken from secoundary button component -->
                         @endif
                     </div>
@@ -30,7 +30,7 @@
             </div>
         </div>
         <div class="py-12 flex items-center justify-center">
-            <form method="POST" action="{{ route('capsules.store') }}">
+            <form method="POST" action="{{ route('capsules.store') }}" enctype="multipart/form-data">
                 @csrf
                 <div class="mb-4">
                     <x-input-label for="title" :value="__('Title')" />
@@ -46,6 +46,11 @@
                     <x-input-label for="open_date" :value="__('Open Date')" />
                     <x-text-input id="open_date" name="open_date" type="date" :value="old('open_date')" required />
                     <x-input-error :messages="$errors->get('open_date')" class="mt-2" />
+                </div>
+                <div class="mb-4">
+                    <x-input-label for="attachments" :value="__('Attachments')" />
+                    <x-text-input id="attachments" name="attachments[]" type="file" accept="image/jpeg, application/pdf, text/plain, video/mp4, audio/mpeg" multiple />
+                    <x-input-error :messages="$errors->get('attachments')" class="mt-2" />
                 </div>
                 <div class="flex items-center gap-4">
                     <x-primary-button>{{ __('Save Capsule') }}</x-primary-button>

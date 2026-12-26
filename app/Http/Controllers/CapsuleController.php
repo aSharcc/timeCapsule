@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CapsuleAttachment;
 use Illuminate\Http\Request;
 use App\Models\Capsule;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Carbon\Carbon;
 
 class CapsuleController extends Controller
 {
@@ -47,10 +49,10 @@ class CapsuleController extends Controller
         return view("capsules.index", compact("capsules"));
     }
 
-    public function unlock(Request   $request, Capsule $capsule) {
+    public function unlock(Request $request, Capsule $capsule) {
         abort_unless((int) $capsule->owner_id === (int) Auth::id(), 403);
 
-        if ($capsule->status === "sealed" && $capsule->open_date <= now()->toDateString()) {
+        if ($capsule->status === "sealed" && ! $capsule->open_date->isFuture()) {
             $capsule->update([
                 "status" => "unlocked",
             ]);
@@ -64,15 +66,27 @@ class CapsuleController extends Controller
     public function view(Capsule $capsule) {
         abort_unless((int) $capsule->owner_id === (int) Auth::id(), 403);
 
-        if ($capsule->status === "sealed" || $capsule->open_date > now()->toDateString()) {
+        if ($capsule->status === "sealed" || $capsule->open_date->isFuture()) {
             return redirect()->route("capsules.index")->withErrors("Capsule not unlocked");
         }
 
         return view("capsules.show", compact("capsule"));
     }
 
-    public function getAttachement(Request $request, Capsule $capsule) { 
+    public function getAttachment(Request $request, Capsule $capsule, CapsuleAttachment $attachment) { 
         abort_unless((int) $capsule->owner_id === (int) Auth::id(), 403);
-    }
 
+        if ($capsule->status === "sealed" || $capsule->open_date->isFuture()) {
+            abort(403, "Capsule is still sealed !!");
+        }
+
+        if ((int) $attachment->capsule_id !== (int) $capsule->id) {
+            abort(403, "Attachment not for this capsule !!");
+        }
+
+        if (! Storage::disk("local")->exists(path: $attachment->path)) {
+            abort(404, "Attachment not found :c");
+        }
+        return Storage::disk("local")->download($attachment->path, $attachment->attachment_name);
+    }
 }

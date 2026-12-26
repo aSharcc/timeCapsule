@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class CapsuleAttachments extends Model
+class CapsuleAttachment extends Model
 {
     protected $fillable = [
         "capsule_id",
