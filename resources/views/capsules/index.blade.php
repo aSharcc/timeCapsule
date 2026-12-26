@@ -32,13 +32,18 @@
         <div class="py-12 flex items-center justify-center">
             <form method="POST" action="{{ route('capsules.store') }}" enctype="multipart/form-data">
                 @csrf
+                <div class="mb-4 flex items-center gap-4">
+                    <x-input-label for="groupToggle" :value="__('Group Toggle')" />
+                    <x-toggle id="groupToggle" name="groupToggle" />
+                    <x-input-error :messages="$errors->get('groupToggle')" class="mt-2" />
+                </div>
                 <div class="mb-4">
                     <x-input-label for="title" :value="__('Title')" />
                     <x-text-input id="title" name="title" type="text" :value="old('title')" required autofocus />
                     <x-input-error :messages="$errors->get('title')" class="mt-2" />
                 </div>  
                 <div class="mb-4">
-                    <x-input-label for="body" :value="__('Message To Your Future Self')" />
+                    <x-input-label for="body" :value="__('Main Capsule Message')" />
                     <x-textarea id="body" name="body" rows="4" required>{{ old("body") }}</x-textarea>
                     <x-input-error :messages="$errors->get('body')" class="mt-2" />
                 </div>

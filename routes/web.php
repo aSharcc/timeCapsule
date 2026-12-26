@@ -14,6 +14,10 @@ Route::middleware('auth')->group(function () {
     Route::post("/capsule/{capsule}/unlock", [CapsuleController::class, "unlock"])->name("capsules.unlock");
     Route::get("/capsule/{capsule}/view", [CapsuleController::class, "view"])->name("capsules.view");
     Route::get("/capsules/{capsule}/attachments/{attachment}", [CapsuleController::class, "getAttachment"])->name("capsules.getAttachment");
+    Route::post("/capsule/{capsule}/invite", [CapsuleController::class, "makeInvite"])->name("capsules.makeInvite");
+    Route::get("/capsule/invite/{token}", [CapsuleController::class, "viewInvite"])->name("capsules.viewInvite");
+    Route::post("/capsule/{capsule}/invite/decline", [CapsuleController::class, "declineInvite"])->name("capsules.declineInvite");
+    Route::post("/capsule/{capsule}/invite/accept", [CapsuleController::class, "acceptInvite"])->name("capsules.acceptInvite");
 });
 
 Route::middleware('auth')->group(function () {
