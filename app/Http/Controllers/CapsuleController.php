@@ -59,7 +59,7 @@ class CapsuleController extends Controller
     }
 
     public function index() {
-        $capsules = Capsule::forUser(Auth::id())->get();
+        $capsules = Capsule::forUser(Auth::id())->with("userMembership")->get();
         $invites = CapsuleMember::where("user_id", Auth::id())->where("invite_status", "pending")->get();
         return view("capsules.index", compact(["capsules", "invites"]));
     }

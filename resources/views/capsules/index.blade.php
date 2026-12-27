@@ -3,6 +3,9 @@
         <h2 class="font-semibold text-xl leading-tight"> {{ __('Your Capsules') }}</h2>
     </x-slot>
     <div class="max-w-7xl mx-auto">
+        @if($errors->any())
+            {!! implode('', $errors->all('<div>:message</div>')) !!}
+        @endif
         <div class="px-6 py-6">
             <h3 class="font-semibold text-xl leading-tight">{{ __('Your Time Capsules') }}</h3>
             <div class="grid gap-4 mt-4 grid-auto-flow">
@@ -11,7 +14,6 @@
                         <div>
                             <h4>{{ $capsule->title }}</h4>
                             <p>{{ __('Unlock Date:') }} {{ $capsule->open_date }}</p>
-                            <p>Status: {{ $capsule->status }}</p>
                         </div>
                         @if (! $capsule->open_date->isFuture())
                             @if ($capsule->status === "sealed")
@@ -22,6 +24,8 @@
                             @else
                             <a href="{{ route("capsules.view", $capsule) }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-25 transition ease-in-out duration-150">{{ __('View Now !!')}}</a> 
                             @endif <!-- class taken from secoundary button component -->
+                        @else
+                            <p>Sealed</p>
                         @endif
                     </div>
                 @empty
@@ -32,10 +36,11 @@
         <div class="py-12 flex items-center justify-center">
             <form method="POST" action="{{ route('capsules.store') }}" enctype="multipart/form-data">
                 @csrf
+                <input type="hidden" name="is_group" id="is_group">
                 <div class="mb-4 flex items-center gap-4">
-                    <x-input-label for="groupToggle" :value="__('Group Toggle')" />
-                    <x-toggle id="groupToggle" name="groupToggle" />
-                    <x-input-error :messages="$errors->get('groupToggle')" class="mt-2" />
+                    <x-input-label for="is_group" :value="__('Group Toggle')" />
+                    <x-toggle id="is_group" name="is_group" />
+                    <x-input-error :messages="$errors->get('is_group')" class="mt-2" />
                 </div>
                 <div class="mb-4">
                     <x-input-label for="title" :value="__('Title')" />

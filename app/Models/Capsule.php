@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Auth;
 
 class Capsule extends Model
 {
@@ -45,6 +46,10 @@ class Capsule extends Model
 
     public function entries() {
         return $this->hasMany(CapsuleEntry::class);
+    }
+
+    public function userMembership() {
+        return $this->hasOne(CapsuleMember::class)->where("user_id", Auth::id());
     }
 
     public function memberRole(int $user_id) : string { // is owner or member or neither
