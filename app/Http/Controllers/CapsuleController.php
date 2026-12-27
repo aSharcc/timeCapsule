@@ -88,8 +88,9 @@ class CapsuleController extends Controller
         if (! $unlocked_at || $capsule->open_date->isFuture()) {
             return redirect()->route("capsules.index")->withErrors("Capsule not unlocked");
         }
+        $entries = CapsuleEntry::where("capsule_id", $capsule->id)->get();
 
-        return view("capsules.show", compact("capsule"));
+        return view("capsules.show", compact(["capsule", "entries"]));
     }
 
     public function getAttachment(Request $request, Capsule $capsule, CapsuleAttachment $attachment) { 
