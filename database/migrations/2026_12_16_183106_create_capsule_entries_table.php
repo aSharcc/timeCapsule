@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('capsules_entries', function (Blueprint $table) {
+        Schema::create('capsule_entries', function (Blueprint $table) {
             $table->id();
             $table->foreignId("capsule_id")->constrained("capsules")->cascadeOnDelete();
             $table->foreignId("user_id")->constrained("users")->cascadeOnDelete();
@@ -29,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('capsules_entries');
+        Schema::dropIfExists('capsule_entries');
     }
 };
