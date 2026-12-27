@@ -11,6 +11,7 @@ class CapsuleMember extends Model
         "user_id",
         "role",
         "invite_status",
+        "invite_notified_at",
         "unlocked_at",
         "unlock_notified_at"
     ];

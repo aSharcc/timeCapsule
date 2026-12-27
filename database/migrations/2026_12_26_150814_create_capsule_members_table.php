@@ -16,13 +16,18 @@ return new class extends Migration
             $table->foreignId("user_id")->constrained("users")->cascadeOnDelete();
             $table->string("role")->default("member");
             $table->string("invite_status")->default("pending");
+            $table->timestamp("invite_notified_at")->nullable();
             $table->timestamp("unlocked_at")->nullable();
             $table->timestamp("unlock_notified_at")->nullable();
+
+            $table->unique(['capsule_id', 'user_id']);
         });
     }
 
     protected $casts = [
         "unlocked_at" => "datetime",
+        "invite_notified_at" => "datetime",
+        "unlock_notified_at" => "datetime"
     ];
 
     /**

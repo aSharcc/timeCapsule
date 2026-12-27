@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('capsule_attachments', function (Blueprint $table) {
             $table->id();
+            $table->foreignId("capsule_entry_id")->constrained("capsule_entries")->cascadeOnDelete();
             $table->foreignId("capsule_id")->constrained("capsules")->cascadeOnDelete();
             $table->foreignId("user_id")->constrained("users")->cascadeOnDelete();
             $table->unsignedBigInteger("size");
