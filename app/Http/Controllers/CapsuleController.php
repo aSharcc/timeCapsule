@@ -60,7 +60,7 @@ class CapsuleController extends Controller
 
     public function index() {
         $capsules = Capsule::forUser(Auth::id())->with("userMembership")->get();
-        $invites = CapsuleMember::where("user_id", Auth::id())->where("invite_status", "pending")->get();
+        $invites = CapsuleMember::where("user_id", Auth::id())->where("invite_status", "pending")->with("membershipCapsule.owner")->get();
         return view("capsules.index", compact(["capsules", "invites"]));
     }
 
@@ -217,7 +217,7 @@ class CapsuleController extends Controller
             "attachments.*"=> "file|mimes:jpg,jpeg,pdf,txt,mp4,mp3|max:10240", // max 10MB (may change),
         ]);
         DB::transaction(function () use ($validated, $request, $capsule)  {
-            CapsuleEntry::create([
+            $entry = CapsuleEntry::create([
                 "capsule_id"=> $capsule->id,
                 "user_id"=> Auth::id(),
                 "body"=> $validated["body"],
@@ -227,6 +227,7 @@ class CapsuleController extends Controller
                 $path = $file->store("capsules/{$capsule->id}", "local");
                 $capsule->attachments()->create([
                     "user_id"=>Auth::id(),
+                    "capsule_entry_id"=> $entry->id,
                     "size"=> $file->getSize(), // returns size of the file in bytes
                     "attachment_name"=> $file->getClientOriginalName(), // gets the original name of the file the user uploaded (pretty cool)
                     "path"=> $path,

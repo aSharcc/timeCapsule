@@ -15,4 +15,8 @@ class CapsuleMember extends Model
         "unlocked_at",
         "unlock_notified_at"
     ];
+
+    public function membershipCapsule() {
+        return $this->belongsTo(Capsule::class, "capsule_id");
+    }
 }

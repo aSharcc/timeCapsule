@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId("capsule_id")->constrained("capsules")->cascadeOnDelete();
             $table->foreignId("user_id")->constrained("users")->cascadeOnDelete();
             $table->text("body");
-            $table->timestamp("created_at");
+            $table->timestamps();
         });
     }
 

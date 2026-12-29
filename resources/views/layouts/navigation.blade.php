@@ -13,7 +13,7 @@
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                     <x-nav-link :href="route('capsules.index')" :active="request()->routeIs('capsules.index')">
-                        {{ __('capsules.index') }}
+                        {{ __('Capsules') }}
                     </x-nav-link>
                 </div>
             </div>

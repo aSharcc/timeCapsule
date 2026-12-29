@@ -11,6 +11,7 @@ class CapsuleAttachment extends Model
     protected $fillable = [
         "capsule_id",
         "user_id",
+        "capsule_entry_id",
         "size",
         "attachment_name",
         "path",
