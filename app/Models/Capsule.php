@@ -54,8 +54,8 @@ class Capsule extends Model
 
     public function memberRole(int $user_id) : string { // is owner or member or neither
         if ($user_id === (int) $this->owner_id) { return "owner"; }
-        elseif ($this->members()->where("invite_status", "accepted")->where("user_id", $user_id)->where("invite_status", "pending")->exists()) { return "invitee"; }
-        elseif ($this->members()->where("invite_status", "accepted")->where("user_id", $user_id)->where("invite_status", "accepted")->exists()) { return "member"; }
+        elseif ($this->members()->where("user_id", $user_id)->where("invite_status", "pending")->exists()) { return "invitee"; }
+        elseif ($this->members()->where("user_id", $user_id)->where("invite_status", "accepted")->exists()) { return "member"; }
         else { return ""; }
     }
 

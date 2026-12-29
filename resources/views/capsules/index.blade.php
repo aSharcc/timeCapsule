@@ -5,19 +5,21 @@
     <div class="max-w-7xl mx-auto">
         <div class="px-6 py-6">
             @if($errors->any())
-                {!! implode('', $errors->all('<div class="alert alert-danger" role="alert">:message</div>')) !!}
+                @foreach ($errors->all() as $error)
+                    <div class="bg-red-100 border border-red-400 text-red-700 p-4 rounded relative" role="alert">{{ $error }}</div>
+                @endforeach
             @endif
             @session("success")
-                <div class="alert alert-success" role="alert">{{ $value }}</div>
+                <div class="bg-green-100 border border-green-400 text-green-700 p-4 rounded relative" role="alert">{{ $value }}</div>
             @endsession
             <h3 class="font-semibold text-xl leading-tight">{{ __('Your Time Capsules') }}</h3>
             <div class="grid gap-4 mt-4 grid-auto-flow">
                 @forelse ($capsules as $capsule)
-                    <div class="p-4 border border-gray-300 flex items-center gap-8">
+                    <div class="p-4 border border-gray-300 md:flex md:items-center md:gap-8">
                         <div>
                             <div class="pb-3">
                                 <h4>{{ $capsule->title }}</h4>
-                                <p>{{ __('Unlock Date:') }} {{ $capsule->open_date }}</p>
+                                <p>{{ __('Unlock Date:') }} {{ $capsule->open_date->format('d/m/Y') }}</p>
                                 @if ($capsule->is_group)
                                     <p>Group Capsule</p>
                                 @endif
@@ -40,9 +42,8 @@
                                 <form method="POST" action="{{ route('capsules.makeInvite', [$capsule]) }}">
                                     @csrf
                                     <div class="pb-3">
-                                        <x-input-label for="email" :value="__('Invite Email')" />
-                                        <x-text-input  id="email" name="email" type="text" required />
-                                        <x-input-error :messages="$errors->get('email')" class="mt-2" />
+                                        <x-input-label for="email-{{$capsule->id}}" :value="__('Invite Email')" />
+                                        <x-text-input  id="email-{{$capsule->id}}" name="email" type="email" required />
                                     </div>
                                     <x-secondary-button type="submit">{{ __('Invite') }}</x-secondary-button>
                                 </form>
@@ -53,14 +54,13 @@
                                 <form method="POST" action="{{ route("capsules.createEntry", [$capsule])}}" enctype="multipart/form-data">
                                     @csrf
                                     <div class="pb-1">
-                                        <x-input-label  for="body" :value="__('Message')" />
-                                        <x-text-input  id="body" name="body" type="text" required />
-                                        <x-input-error :messages="$errors->get('body')" class="mt-2" />
+                                        <x-input-label  for="body-{{$capsule->id}}" :value="__('Message')" />
+                                        <x-textarea  id="body-{{$capsule->id}}" rows="2" name="body" required />
                                     </div>
                                     <div class="pb-3">
-                                        <x-input-label for="attachments" :value="__('Upload Attachment')" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-25 transition ease-in-out duration-150" />
-                                        <x-text-input id="attachments" name="attachments[]" hidden type="file" accept="image/jpeg, application/pdf, text/plain, video/mp4, audio/mpeg" multiple />
-                                        <x-input-error :messages="$errors->get('attachments')" class="mt-2" />
+                                        <x-input-label for="attachments-{{$capsule->id}}" :value="__('Upload Attachment')" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-25 transition ease-in-out duration-150" />
+                                        <x-text-input id="attachments-{{$capsule->id}}" name="attachments[]" hidden type="file" accept="image/jpeg, application/pdf, text/plain, video/mp4, audio/mpeg" multiple />
+                                        <p><small>2 files per entry, 5 entries per capsule, 10MB per file</small></p>
                                     </div>
                                     <x-secondary-button type="submit">{{ __('Save Entry') }}</x-secondary-button>
                                 </form>
@@ -75,7 +75,7 @@
         <div class=" flex items-center justify-center">
             <form method="POST" action="{{ route('capsules.store') }}" enctype="multipart/form-data">
                 @csrf
-                <input type="hidden" name="is_group" id="is_group" value="0">
+                <input type="hidden" name="is_group" value="0">
                 <div class="mb-4 flex items-center gap-4">
                     <x-input-label for="is_group" :value="__('Group Toggle')" />
                     <x-toggle id="is_group" name="is_group" />
@@ -97,8 +97,9 @@
                     <x-input-error :messages="$errors->get('open_date')" class="mt-2" />
                 </div>
                 <div class="mb-4">
-                    <x-input-label for="attachments" :value="__('Attachments')" />
-                    <x-text-input id="attachments" name="attachments[]" type="file" accept="image/jpeg, application/pdf, text/plain, video/mp4, audio/mpeg" multiple />
+                    <x-input-label for="attachments" :value="__('Upload Attachment')" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-25 transition ease-in-out duration-150" />
+                    <x-text-input id="attachments" name="attachments[]" hidden type="file" accept="image/jpeg, application/pdf, text/plain, video/mp4, audio/mpeg" multiple />
+                    <p><small>5 files per capsule, 10MB per file</small></p>
                     <x-input-error :messages="$errors->get('attachments')" class="mt-2" />
                 </div>
                 <div class="flex items-center gap-4">
@@ -112,7 +113,7 @@
                 <div class="p-4 border border-gray-300">
                     <p>{{ $invite->membershipCapsule?->owner->name }} has invited you to a capsule !!</p>
                     <p>{{ $invite->membershipCapsule?->title }}</p>
-                    @if ($invite->membershipCapsule?->open_date->isFuture())
+                    @if (! $invite->membershipCapsule?->open_date->isFuture())
                         <p>Capsule unavailable. Open date has passed, sorry. :c</p>
                     @endif
                     <div class="mb-4 flex items-center gap-4">
