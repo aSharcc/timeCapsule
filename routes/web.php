@@ -11,7 +11,7 @@ Route::get('/', function () {
 Route::middleware('auth')->group(function () {
     Route::get("/capsule", [CapsuleController::class, "index"])->name("capsules.index");
     Route::post("/capsule/create", [CapsuleController::class, "store"])->name("capsules.store");
-    Route::get("/capsule/invite/{token}", [CapsuleController::class, "viewInvite"])->name("capsules.viewInvite");
+    Route::get("/capsule/invite/{invite_token}", [CapsuleController::class, "viewInvite"])->name("capsules.viewInvite");
     Route::post("/capsule/{capsule}/unlock", [CapsuleController::class, "unlock"])->name("capsules.unlock");
     Route::get("/capsule/{capsule}/view", [CapsuleController::class, "view"])->name("capsules.view");
     Route::get("/capsule/{capsule}/attachments/{attachment}", [CapsuleController::class, "getAttachment"])->name("capsules.getAttachment");

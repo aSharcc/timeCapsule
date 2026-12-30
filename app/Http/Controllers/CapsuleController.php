@@ -145,8 +145,8 @@ class CapsuleController extends Controller
     }
 
     public function viewInvite(string $token) {
-        $capsule = Capsule::where("invite_token", $token)->firstOrFail();
-        if (! $capsule->is_group) {
+        $capsule = Capsule::where("invite_token", $token)->with("owner")->firstOrFail();
+        if (! $capsule?->is_group) {
             return redirect()->route("capsules.index")->withErrors("This is not a group capsule. You cannot join it.");
         }
         if (! $capsule->open_date->isFuture()) {
@@ -160,16 +160,16 @@ class CapsuleController extends Controller
 
     public function acceptInvite(Request $request, Capsule $capsule) {
         if (! $capsule->is_group) {
-            return back()->withErrors("This is not a group capsule. You cannot join it.");
+            return redirect()->route("capsules.index")->withErrors("This is not a group capsule. You cannot join it.");
         }
         if (! $capsule->open_date->isFuture()) {
-            return back()->withErrors("Capsule has passed its open date !!");
+            return redirect()->route("capsules.index")->withErrors("Capsule has passed its open date !!");
         }
         if ($capsule->memberRole(Auth::id()) === "owner") {
-            abort(403, "You are the owner, you cannot be invited to your own capsule as a member !!");
+            return redirect()->route("capsules.index")->withErrors("You are the owner, you cannot be invited to your own capsule as a member !!");
         }
         if (CapsuleMember::where("user_id", Auth::id())->where("capsule_id", $capsule->id)->where("role", "member")->where("invite_status", "accepted")->exists()) {
-            abort(403, "You are already a member of this capsule !!");
+            return redirect()->route("capsules.index")->withErrors("You are already a member of this capsule !!");
         }
         if (CapsuleMember::where("user_id", Auth::id())->where("capsule_id", $capsule->id)->where("role", "member")->where("invite_status", "pending")->exists()) {
             CapsuleMember::where("user_id", Auth::id())->where("capsule_id", $capsule->id)->where("role", "member")->where("invite_status", "pending")->update([
@@ -186,7 +186,7 @@ class CapsuleController extends Controller
             ]);
             return redirect()->route("capsules.index")->with("success","Accepted invite successfully !!");
         }
-        abort(403, "You are not invited, why are you here ?!!");
+        return redirect()->route("capsules.index")->withErrors("You are not invited, why are you here ?!!");
     }
 
     public function declineInvite(Request $request, Capsule $capsule) {

@@ -4,18 +4,23 @@
     </x-slot>
     <div class="max-w-7xl mx-auto">
         <div class="px-6 py-6">
+            
             @if($errors->any())
+            <div class="pb-3">
                 @foreach ($errors->all() as $error)
                     <div class="bg-red-100 border border-red-400 text-red-700 p-4 rounded relative" role="alert">{{ $error }}</div>
                 @endforeach
+            </div>
             @endif
             @session("success")
+            <div class="pb-3">
                 <div class="bg-green-100 border border-green-400 text-green-700 p-4 rounded relative" role="alert">{{ $value }}</div>
+            </div>
             @endsession
             <h3 class="font-semibold text-xl leading-tight">{{ __('Your Time Capsules') }}</h3>
             <div class="grid gap-4 mt-4 grid-auto-flow">
                 @forelse ($capsules as $capsule)
-                    <div class="p-4 border border-gray-300 md:flex md:items-center md:gap-8">
+                    <div class="p-4 rounded border border-gray-300 md:flex md:items-center md:gap-8">
                         <div>
                             <div class="pb-3">
                                 <h4>{{ $capsule->title }}</h4>
@@ -47,6 +52,7 @@
                                     </div>
                                     <x-secondary-button type="submit">{{ __('Invite') }}</x-secondary-button>
                                 </form>
+                                <!-- <a href="{{ route("capsules.view", $capsule) }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-25 transition ease-in-out duration-150">{{ __('Copy invite link !!')}}</a>  -->
                             </div>
                         @endif
                         @if ($capsule->open_date->isFuture() && $capsule->is_group)
@@ -110,9 +116,11 @@
         <div class="px-6 py-6">
             <h3 class="font-semibold text-xl leading-tight py-2">{{ __('Your Invites') }}</h3>
             @forelse ($invites as $invite)
-                <div class="p-4 border border-gray-300">
+                <div class="rounded p-4 border border-gray-300">
                     <p>{{ $invite->membershipCapsule?->owner->name }} has invited you to a capsule !!</p>
                     <p>{{ $invite->membershipCapsule?->title }}</p>
+                    <p><strong>Open Date: </strong>{{ $capsule->open_date->format("d/m/Y") }}</p>
+                    <p><strong>Group Capsule</strong></p>
                     @if (! $invite->membershipCapsule?->open_date->isFuture())
                         <p>Capsule unavailable. Open date has passed, sorry. :c</p>
                     @endif
