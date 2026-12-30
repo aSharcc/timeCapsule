@@ -7,6 +7,7 @@
             <p><strong>Invite to Capsule: </strong>{{$capsule->title}}</p>
             <p><strong>Invite From: </strong>{{ $capsule->owner->name }}</p>
             <p><strong>Open Date: </strong>{{ $capsule->open_date->format("d/m/Y") }}</p>
+            <!-- British format date > american -->
             <p><strong>Group Capsule</strong></p>
             <p><small>Once you are a member of a capsule you can add entries including text and attachments, then view everyones submissions once the open date arrives.</small></p>
             <div class="mb-4 flex items-center gap-4 pt-4">
