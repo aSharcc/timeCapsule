@@ -12,4 +12,12 @@ class CapsuleEntry extends Model
         "body",
         "created_at"
     ];
+
+    public function creator() {
+        return $this->belongsTo(User::class, "user_id");
+    }
+
+    public function attachments() {
+        return $this->hasMany(CapsuleAttachment::class, "capsule_entry_id");
+    }
 }

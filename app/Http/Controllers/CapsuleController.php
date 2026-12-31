@@ -88,7 +88,8 @@ class CapsuleController extends Controller
         if (! $unlocked_at || $capsule->open_date->isFuture()) {
             return redirect()->route("capsules.index")->withErrors("Capsule not unlocked");
         }
-        $entries = CapsuleEntry::where("capsule_id", $capsule->id)->get();
+        $entries = CapsuleEntry::where("capsule_id", $capsule->id)->with("creator")->with("attachments")->oldest()->get();
+        $capsule->load("owner")->load("attachments");
 
         return view("capsules.show", compact(["capsule", "entries"]));
     }
@@ -205,6 +206,9 @@ class CapsuleController extends Controller
 
     public function createEntry(Request $request, Capsule $capsule) {
         abort_unless(in_array($capsule->memberRole(Auth::id()), ["member","owner"], true), 403);
+        if (! $capsule->is_group) {
+            return redirect()->route("capsules.index")->withErrors("This is not a group capsule therefore does not accept entries.");
+        }
         if (! $capsule->open_date->isFuture()) {
             return back()->withErrors("Capsule has passed its open date !!");
         }

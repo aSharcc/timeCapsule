@@ -2,7 +2,7 @@
     <x-slot name="header">
         <h2 class="font-semibold text-xl leading-tight"> {{ __("Capsule Invite") }}</h2>
     </x-slot>
-    <div class="max-w-7xl mx-auto px-4 py-4">
+    <div class="max-w-7xl mx-auto px-6 py-6">
         <div class="rounded border border-gray-300 p-4">
             <p><strong>Invite to Capsule: </strong>{{$capsule->title}}</p>
             <p><strong>Invite From: </strong>{{ $capsule->owner->name }}</p>

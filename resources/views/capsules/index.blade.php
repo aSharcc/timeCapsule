@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl leading-tight"> {{ __('Your Capsules') }}</h2>
+        <h2 class="font-semibold text-xl leading-tight"> {{ __('Capsules') }}</h2>
     </x-slot>
     <div class="max-w-7xl mx-auto">
         <div class="px-6 py-6">
@@ -119,7 +119,7 @@
                 <div class="rounded p-4 border border-gray-300">
                     <p>{{ $invite->membershipCapsule?->owner->name }} has invited you to a capsule !!</p>
                     <p>{{ $invite->membershipCapsule?->title }}</p>
-                    <p><strong>Open Date: </strong>{{ $capsule->open_date->format("d/m/Y") }}</p>
+                    <p><strong>Open Date: </strong>{{ $invite->membershipCapsule?->open_date->format("d/m/Y") }}</p>
                     <p><strong>Group Capsule</strong></p>
                     @if (! $invite->membershipCapsule?->open_date->isFuture())
                         <p>Capsule unavailable. Open date has passed, sorry. :c</p>
