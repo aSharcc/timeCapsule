@@ -7,7 +7,7 @@
         <p><strong>Created At: </strong>{{ $capsule->created_at->format("d/m/y H:i") }}</p>
         <p><strong>Creator: </strong>{{ $capsule->owner->name }}</p>
         <h2><strong>Main Message</strong></h2>
-        <div class="border border-gray-300 px-2 rounded"><p>"{{ $capsule->body }}"</p></div>
+        <div class="border border-gray-300 px-2 rounded"><p class="whitespace-pre-line">"{{ $capsule->body }}"</p></div>
         <div class="py-2 pb-6 flex gap-4 items-center">
             <h3 class="font-semibold leading-tight">Your Attachments</h3>
             @foreach ($capsule->attachments->where("capsule_entry_id", null) as $attachment)
@@ -24,7 +24,7 @@
                         <div>
                             <p><strong>Entry By: </strong>{{ $entry->creator->name }}</p>
                             <p><strong>Created At: </strong>{{ $entry->created_at->format("d/m/Y H:i") }}</p>
-                            <p><strong>Entry Message: </strong>{{ $entry->body }}</p>
+                            <p class="whitespace-pre-line"><strong>Entry Message: </strong>{{ $entry->body }}</p>
                         </div>
                         @if ($entry->attachments->isNotEmpty())
                         <div class="flex gap-4 items-center">

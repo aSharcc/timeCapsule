@@ -9,8 +9,7 @@ class CapsuleEntry extends Model
     protected $fillable = [
         "capsule_id",
         "user_id",
-        "body",
-        "created_at"
+        "body"
     ];
 
     public function creator() {
