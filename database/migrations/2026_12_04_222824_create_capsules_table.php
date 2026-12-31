@@ -24,10 +24,6 @@ return new class extends Migration
         });
     }
 
-    protected $casts = [
-        "unlock_notified_at" => "datetime",
-    ];
-
     /**
      * Reverse the migrations.
      */

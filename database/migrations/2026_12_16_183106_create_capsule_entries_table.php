@@ -20,10 +20,6 @@ return new class extends Migration
         });
     }
 
-    protected $casts = [
-        "created_at" => "datetime",
-    ];
-
     /**
      * Reverse the migrations.
      */
