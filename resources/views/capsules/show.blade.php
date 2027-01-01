@@ -9,7 +9,7 @@
         <h2><strong>Main Message</strong></h2>
         <div class="border border-gray-300 px-2 rounded"><p class="whitespace-pre-line">"{{ $capsule->body }}"</p></div>
         <div class="py-2 pb-6 flex gap-4 items-center">
-            <h3 class="font-semibold leading-tight">Your Attachments</h3>
+            <h3 class="font-semibold leading-tight">Capsule's Attachments</h3>
             @foreach ($capsule->attachments->where("capsule_entry_id", null) as $attachment)
                 <div>
                     <a href="{{ route('capsules.getAttachment', [$capsule, $attachment]) }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-25 transition ease-in-out duration-150">{{ $attachment->attachment_name }}</a>
