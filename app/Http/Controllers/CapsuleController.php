@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\CapsuleInviteMail;
+use Illuminate\Support\Facades\Mail;
 use App\Models\CapsuleAttachment;
 use App\Models\CapsuleEntry;
 use App\Models\CapsuleMember;
@@ -136,12 +138,16 @@ class CapsuleController extends Controller
         if (CapsuleMember::where("user_id", $user->id)->where("capsule_id", $capsule->id)->exists()) {
             return back()->withErrors("User already invited or added to capsule !!");
         }
-        CapsuleMember::create([
+        $member = CapsuleMember::create([
             "capsule_id" => $capsule->id,
             "user_id"=> $user->id,
             "role" => "member",
             "invite_status"=> "pending"
         ]);
+        try {
+            Mail::to($member->user->email)->send(new CapsuleInviteMail($capsule));
+            $member->update(["invite_notified_at"=> now()]);
+        } catch (\Exception $e) {report($e);}
         return redirect()->route("capsules.index")->with("success","Member invited successfully !!");
     }
 
